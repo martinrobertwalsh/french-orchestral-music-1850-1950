@@ -1,0 +1,5 @@
+import React,{useState} from 'react';
+import {CardsCarousel,CarouselCard} from './CardsCarousel';
+import {CastillonPost} from './CastillonPost';
+export const TO_FOLLOW_ARTICLES:CarouselCard[]=[{id:'castillon',name:'Alexis de Castillon',dates:'1838–1873',image:import.meta.env.BASE_URL+'assets/castillon.webp',quote:'',notableWork:'Airs de Danse',category:'to-follow',tags:[]}];
+export function ToFollowTab(){const [open,setOpen]=useState(false);if(open)return <CastillonPost onBack={()=>{setOpen(false);window.scrollTo({top:0,behavior:'smooth'});}}/>;return <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8"><h2 className="font-serif text-2xl text-center font-bold tracking-wide text-amber-900 border-b border-stone-200 pb-4">SAMPLES <span className="font-normal text-stone-500 text-lg sm:text-xl">– for future completion</span></h2><CardsCarousel cards={TO_FOLLOW_ARTICLES} centerControls showAlphaIndex onSelectCard={()=>{setOpen(true);window.scrollTo({top:document.getElementById('site-hero')?.offsetHeight??0,behavior:'smooth'});}}/></section>;}

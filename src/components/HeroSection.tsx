@@ -1,0 +1,70 @@
+import React from 'react';
+import { ARCHIVE_ARTICLES } from './ArchiveTab';
+import { TO_FOLLOW_ARTICLES } from './ToFollowTab';
+import { TopNav } from './TopNav';
+
+interface HeroSectionProps {
+  activeTab: 'home' | 'welcome' | 'to-follow' | 'archive' | 'contact';
+  onTabChange: (tab: 'home' | 'welcome' | 'to-follow' | 'archive' | 'contact') => void;
+  onOpenWelcome: () => void;
+  showArrivalPopup?: boolean;
+  isArrivalFading?: boolean;
+  onDismissArrival?: () => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  activeTab,
+  onTabChange,
+  onOpenWelcome,
+  showArrivalPopup = false,
+  isArrivalFading = false,
+  onDismissArrival,
+}) => {
+  const toFollowTotal = TO_FOLLOW_ARTICLES.length;
+  const archiveTotal = ARCHIVE_ARTICLES.length;
+
+  return (
+    <>
+      <section id="site-hero" className="relative w-full aspect-[2170/350] min-h-[6.5rem] sm:min-h-0 bg-[#FAF8F5]" style={{backgroundImage:`linear-gradient(rgba(250,248,245,.35),rgba(250,248,245,.35)),url(${import.meta.env.BASE_URL}header-paper-texture.png)`,backgroundRepeat:'repeat'}}> 
+        <svg aria-label="France flag" viewBox="0 0 2170 350" className="absolute inset-0 w-full h-full pointer-events-none" style={{filter:'drop-shadow(5px 8px 5px rgba(35,25,15,.62)) drop-shadow(2px 3px 2px rgba(35,25,15,.28))',transform:'scale(1.296)',transformOrigin:'top left',overflow:'visible',zIndex:55}}><defs><clipPath id="original-corner-flag"><path d="M9 9 H310 C330 4 340 11 340 25 C340 42 328 46 322 36 C322 29 328 24 323 23 C302 22 298 45 286 62 C274 77 253 82 235 88 C214 95 216 116 203 139 C190 164 172 162 153 165 C131 171 116 193 107 216 C99 238 97 248 78 255 C55 263 47 275 33 290 C24 302 16 306 10 319 Z"/></clipPath></defs><g clipPath="url(#original-corner-flag)"><rect width="120" height="350" fill="#173c78"/><rect x="120" width="120" height="350" fill="#eee9dc"/><rect x="240" width="120" height="350" fill="#b32330"/><path d="M0 40 Q100 0 180 65 T360 35 M0 140 Q100 65 190 140 T360 90 M0 245 Q100 170 220 230" fill="none" stroke="#241a14" strokeOpacity=".2" strokeWidth="25"/></g></svg>
+        <div className="pointer-events-none absolute inset-y-0 left-[24.3%] right-[0.7%] text-center" style={{fontFamily:'Georgia,serif'}}>
+          <h1 className="absolute inset-x-0 top-[18.4%] h-[38.8%] flex items-center justify-center text-[clamp(1rem,4.72vw,7rem)] font-bold leading-none text-[#171310] whitespace-nowrap">
+            Forgotten Composers
+          </h1>
+          <p className="absolute inset-x-0 top-[54.1%] h-[24.6%] flex items-center justify-center text-[clamp(0.65rem,2.64vw,3.5rem)] leading-none italic text-[#4C2919]">
+            Orchestral Music in France 1850–1950
+          </p>
+        </div>
+        {showArrivalPopup && (
+          <div
+            className={`pointer-events-none absolute inset-x-0 top-[calc(100%+3.5rem)] z-[60] flex justify-center px-4 transition-all duration-[3000ms] ease-out ${
+              isArrivalFading ? 'opacity-0 scale-98' : 'opacity-100 scale-100'
+            }`}
+            role="status"
+            aria-live="polite"
+          >
+            <div
+              onClick={onDismissArrival}
+              className={`bg-[#FAF8F5]/95 border-2 border-amber-900/75 rounded-lg px-5 py-2.5 sm:px-8 sm:py-3.5 shadow-2xl text-center max-w-md cursor-pointer ${
+                isArrivalFading ? '' : 'pointer-events-auto'
+              }`}
+            >
+              <p className="font-serif text-sm sm:text-lg font-bold tracking-widest uppercase text-amber-900">
+                NEW ADDITIONS TO THE ARCHIVE
+              </p>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Sticky Top Navigation Bar: HOME + MENU dropdown */}
+      <TopNav
+        activeTab={activeTab}
+        onTabChange={onTabChange}
+        onOpenWelcome={onOpenWelcome}
+        archiveTotal={archiveTotal}
+        toFollowTotal={toFollowTotal}
+      />
+    </>
+  );
+};
