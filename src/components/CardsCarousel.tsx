@@ -288,6 +288,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
                     {article.image ? (
                       <img
                         src={carouselPortrait(article.image)}
+                        style={article.id === 'lacombe' ? { transform: 'scale(1.45)', transformOrigin: '50% 35%' } : undefined}
                         loading="lazy" decoding="async" width={176} height={235}
                         alt={`${article.name} (${article.dates})`}
                         referrerPolicy="no-referrer"
