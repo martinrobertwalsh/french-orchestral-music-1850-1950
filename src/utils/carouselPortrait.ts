@@ -1,0 +1,2 @@
+const thumbnails:Record<string,string>={"assets/ropartz.webp":"assets/carousel/7334de5cf58d.webp","assets/castillon.webp":"assets/carousel/c7057b9e006e.webp"};
+export function carouselPortrait(src:string){const relative=src.startsWith(import.meta.env.BASE_URL)?src.slice(import.meta.env.BASE_URL.length).split("?")[0]:"";return thumbnails[relative]?import.meta.env.BASE_URL+thumbnails[relative]:src;}

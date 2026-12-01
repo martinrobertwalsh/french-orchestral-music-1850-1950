@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
-import {CastillonPost} from './CastillonPost';
+const CastillonPost=React.lazy(()=>import('./CastillonPost').then(module=>({default:module.CastillonPost})));
 export const TO_FOLLOW_ARTICLES:CarouselCard[]=[
 {id:'castillon',name:'Alexis de Castillon',dates:'1838–1873',image:import.meta.env.BASE_URL+'assets/castillon.webp',quote:'',notableWork:'Airs de Danse',category:'to-follow',tags:[]},
 ];
