@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ropartz",
+    "name": "Guy Ropartz",
+    "dates": "1864–1955",
+    "work": "Carnaval (1889)",
+    "image": "/french-orchestral-music-1850-1950/assets/ropartz.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/french-orchestral-music-1850-1950/share/archive/ropartz/"
+  },
+  {
+    "id": "lacombe",
+    "name": "Paul Lacombe",
+    "dates": "1837–1927",
+    "work": "Ouverture symphonique",
+    "image": "/french-orchestral-music-1850-1950/assets/lacombe-portrait.webp",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/french-orchestral-music-1850-1950/share/to-follow/lacombe/"
+  },
+  {
+    "id": "castillon",
+    "name": "Alexis de Castillon",
+    "dates": "1838–1873",
+    "work": "Airs de Danse",
+    "image": "/french-orchestral-music-1850-1950/assets/castillon.webp",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/french-orchestral-music-1850-1950/share/to-follow/castillon/"
+  }
+]
