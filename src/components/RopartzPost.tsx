@@ -11,8 +11,9 @@ export function RopartzPost({onBack}:{onBack:()=>void}) {
       <ReadOnPopup id="ropartz">
         <h1 className="font-serif text-3xl mb-4">Guy Ropartz (1864–1955)</h1>
         <div className="font-serif text-lg sm:text-xl leading-relaxed">
-          <p>Guy Ropartz (1864–1955) was a French composer and conductor. His musical style was influenced by Claude Debussy and César Franck. However, he self-identified as a Celtic Breton. Listen to a complete audio realisation of <strong className="audio-work-reference">Carnaval</strong> (1889).</p>
+          <p>Guy Ropartz (1864–1955) was a French composer and conductor. His musical style was influenced by Claude Debussy and César Franck. However, he self-identified as a Celtic Breton.</p>
         </div>
+        <p data-work-about={0} className="font-serif text-lg sm:text-xl">Listen to a complete audio realisation of <strong className="audio-work-reference">Carnaval</strong> (1889).</p>
       </ReadOnPopup>
     </div>
   </article>;
