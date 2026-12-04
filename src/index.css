@@ -771,9 +771,14 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root:has([aria-label="Music collection"] .archive-audio-work-first) #site-hero { display:none!important; height:0!important; min-height:0!important; margin:0!important; padding:0!important; }
 [aria-label="Music collection"]:has(.archive-audio-work-first) > .country-collection-bar { display:none!important; }
 
-/* A quiet manuscript-paper background for Ropartz. */
+/* Soft parchment grain and shallow paper folds for Ropartz. */
 #ropartz-post {
-  background-color:#faf8f5;
-  background-image:linear-gradient(to bottom,transparent 0 39px,rgba(120,99,65,.23) 39px 40px,transparent 40px 47px,rgba(120,99,65,.23) 47px 48px,transparent 48px 55px,rgba(120,99,65,.23) 55px 56px,transparent 56px 63px,rgba(120,99,65,.23) 63px 64px,transparent 64px 71px,rgba(120,99,65,.23) 71px 72px,transparent 72px);
-  background-size:100% 120px;
+  background-color:#eee2c9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%238d7048' opacity='.12' filter='url(%23n)' d='M0 0h360v360H0z'/%3E%3C/svg%3E"),
+    linear-gradient(94deg,transparent 28%,rgba(108,77,40,.035) 31%,rgba(108,77,40,.14) 32%,rgba(255,253,233,.6) 32.4%,transparent 34%),
+    linear-gradient(174deg,transparent 56%,rgba(115,81,41,.035) 60%,rgba(115,81,41,.11) 61%,rgba(255,253,233,.55) 61.4%,transparent 64%),
+    radial-gradient(ellipse at 15% 85%,rgba(160,116,57,.13),transparent 55%),
+    radial-gradient(ellipse at 80% 10%,rgba(255,252,230,.7),transparent 65%);
+  background-size:360px 360px,100% 100%,100% 100%,100% 100%,100% 100%;
 }
