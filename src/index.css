@@ -600,11 +600,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #ropartz-carnaval-audio-player .player-composer-name {
   display: none;
 }
-@media (max-width: 639px) {
-  .ropartz-collection-composer small {
-    display: block;
-  }
-}
 @media (min-width: 880px) {
   [aria-label="Music collection"]:has(#ropartz-post) .ropartz-collection-composer {
     position: absolute;
