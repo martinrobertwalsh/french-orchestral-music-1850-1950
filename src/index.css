@@ -618,3 +618,10 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   padding: 7px 15px;
   font-size: 14px;
 }
+
+[aria-label="Music collection"]:has(#ropartz-post) :is(.ropartz-collection-composer, .country-collection-name) {
+  color: #89651f;
+}
+#ropartz-carnaval-audio-player .player-work-title {
+  color: #000;
+}
