@@ -680,3 +680,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   padding-block-end: 0;
   border-block-end: 0;
 }
+/* Keep Lacombe's work name and date together on one responsive line. */
+#lacombe-symphony-post .archive-audio-work-first .player-details.player-details-work-first { padding-inline: 0; }
+#lacombe-symphony-post .archive-audio-work-first .player-details.player-details-work-first .player-work-title {
+  white-space: nowrap;
+  font-size: clamp(14px, 3.9vw, 26px);
+}
