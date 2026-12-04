@@ -558,65 +558,58 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   }
 }
 
-#ropartz-carnaval-audio-player {
-  position: relative;
-  margin-inline: auto;
+/* Shared recording-page layout based on the approved Carnaval page. */
+[aria-label="Music collection"]:has(.archive-audio-work-first) .country-collection-name {
+  position: static;
+  order: 4;
+  transform: none;
+  margin-left: auto;
+  color: #89651f;
 }
-#ropartz-carnaval-audio-player .player-details-work-first {
-  padding-inline: 44px;
-  text-align: center;
-}
-#ropartz-carnaval-audio-player button.player-composer-return[aria-label="Composer index"] {
-  position: absolute;
-  top: 0;
-  right: 0;
-  margin-right: 0 !important;
-  margin-left: 0 !important;
-}
-
-#ropartz-carnaval-audio-player + .recording-score-snippets {
-  max-width: 28rem;
-  margin-inline: auto;
-  justify-content: center;
-}
-
-.ropartz-collection-composer {
-  display: none;
-}
-[aria-label="Music collection"]:has(#ropartz-post) .ropartz-collection-composer {
-  display: block;
+.recording-collection-composer {
+  order: 3;
   flex: 1;
   text-align: center;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(1rem, 3vw, 1.875rem);
   font-weight: 700;
   line-height: 1.05;
-}
-[aria-label="Music collection"]:has(#ropartz-post) .country-collection-name {
-  position: static;
-  transform: none;
-  margin-left: auto;
-}
-#ropartz-carnaval-audio-player .player-composer-name {
-  display: none;
+  color: #89651f;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 @media (min-width: 880px) {
-  [aria-label="Music collection"]:has(#ropartz-post) .ropartz-collection-composer {
+  .recording-collection-composer {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
   }
 }
-
-#ropartz-carnaval-audio-player + .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
+[aria-label="Music collection"] article .archive-audio-work-first {
+  position: relative;
+  max-width: 28rem;
+}
+[aria-label="Music collection"] .archive-audio-work-first button.player-composer-return[aria-label="Composer index"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-inline: 0 !important;
+}
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first {
+  padding-inline: 44px;
+  text-align: center;
+}
+[aria-label="Music collection"] .archive-audio-work-first .player-details.player-details-work-first .player-work-title {
+  color: #000;
+}
+[aria-label="Music collection"] article:has(.archive-audio-work-first) .recording-score-snippets {
+  max-width: 28rem;
+  margin-inline: auto;
+  justify-content: center;
+}
+[aria-label="Music collection"] article:has(.archive-audio-work-first) .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
   min-height: 36px;
   padding: 7px 15px;
   font-size: 14px;
-}
-
-[aria-label="Music collection"]:has(#ropartz-post) :is(.ropartz-collection-composer, .country-collection-name) {
-  color: #89651f;
-}
-#ropartz-carnaval-audio-player .player-work-title {
-  color: #000;
+  text-transform: uppercase;
 }
