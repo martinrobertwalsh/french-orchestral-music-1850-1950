@@ -1,5 +1,14 @@
 [
   {
+    "id": "lacombe-symphony-2",
+    "name": "Paul Lacombe",
+    "dates": "1837–1927",
+    "work": "Symphony No. 2 (1878–1881)",
+    "image": "/french-orchestral-music-1850-1950/assets/lacombe-portrait.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/french-orchestral-music-1850-1950/share/archive/lacombe-symphony-2/"
+  },
+  {
     "id": "ropartz",
     "name": "Guy Ropartz",
     "dates": "1864–1955",
