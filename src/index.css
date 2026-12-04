@@ -557,3 +557,19 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     margin-left: 0;
   }
 }
+
+#ropartz-carnaval-audio-player {
+  position: relative;
+  margin-inline: auto;
+}
+#ropartz-carnaval-audio-player .player-details-work-first {
+  padding-inline: 44px;
+  text-align: center;
+}
+#ropartz-carnaval-audio-player button.player-composer-return[aria-label="Composer index"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
