@@ -774,6 +774,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* A quiet manuscript-paper background for Ropartz. */
 #ropartz-post {
   background-color:#faf8f5;
-  background-image:linear-gradient(to bottom,transparent 0 39px,rgba(120,99,65,.11) 39px 40px,transparent 40px 47px,rgba(120,99,65,.11) 47px 48px,transparent 48px 55px,rgba(120,99,65,.11) 55px 56px,transparent 56px 63px,rgba(120,99,65,.11) 63px 64px,transparent 64px 71px,rgba(120,99,65,.11) 71px 72px,transparent 72px);
+  background-image:linear-gradient(to bottom,transparent 0 39px,rgba(120,99,65,.23) 39px 40px,transparent 40px 47px,rgba(120,99,65,.23) 47px 48px,transparent 48px 55px,rgba(120,99,65,.23) 55px 56px,transparent 56px 63px,rgba(120,99,65,.23) 63px 64px,transparent 64px 71px,rgba(120,99,65,.23) 71px 72px,transparent 72px);
   background-size:100% 120px;
 }
