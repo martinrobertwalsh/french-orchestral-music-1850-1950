@@ -573,3 +573,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   margin-right: 0 !important;
   margin-left: 0 !important;
 }
+
+#ropartz-carnaval-audio-player + .recording-score-snippets {
+  max-width: 28rem;
+  margin-inline: auto;
+  justify-content: center;
+}
