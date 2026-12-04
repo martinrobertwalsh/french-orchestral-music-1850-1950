@@ -14,7 +14,7 @@ export function RopartzPost({onBack}:{onBack:()=>void}) {
         <div className="font-serif text-lg sm:text-xl leading-relaxed">
           <p>Guy Ropartz (1864–1955) was a French composer and conductor. His musical style was influenced by Claude Debussy and César Franck. However, he self-identified as a Celtic Breton.</p>
         </div>
-        <p data-work-about={0} className="font-serif text-lg sm:text-xl">Listen to a complete audio realisation of <strong className="audio-work-reference">Carnaval</strong> (1889).</p>
+        <section data-work-about={0} className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl"><h3 className="text-3xl font-semibold">Carnaval (1889)</h3><p className="text-[#89651f]">Single movement · Assez vite</p><h4 className="font-semibold">Work notes</h4><p>The 1889 score calls this short orchestral piece an <em>impromptu symphonique</em> and dedicates it to the Breton writer Louis Tiercelin. Ropartz also worked with Tiercelin on <em>Pêcheur d’Islande</em>.</p><p>The opening score excerpt shows the bassoons and horns entering together in quick notes under a sustained flute trill. The large orchestra includes tuba and percussion, but the opening builds from small groups of instruments.</p></section>
         <ScoreSnippetTrigger
           src={import.meta.env.BASE_URL+'assets/ropartz-carnaval-score.png'}
           alt="Opening of Guy Ropartz’s Carnaval orchestral score, marked Assez vite"
