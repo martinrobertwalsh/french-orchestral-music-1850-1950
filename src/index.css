@@ -608,7 +608,7 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   }
 }
 
-#ropartz-carnaval-audio-player + .recording-score-snippets .recording-reading-button {
+#ropartz-carnaval-audio-player + .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
   min-height: 36px;
   padding: 7px 15px;
   font-size: 14px;
