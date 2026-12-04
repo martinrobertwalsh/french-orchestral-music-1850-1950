@@ -775,7 +775,8 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #ropartz-post { background:transparent; padding-bottom:0; }
 #ropartz-post > .max-w-4xl {
   width:100%;
-  max-width:28rem;
+  max-width:30rem;
+  padding-inline:1rem;
   background:#f0e2bd;
   padding-top:1.25rem;
   padding-bottom:3rem;
