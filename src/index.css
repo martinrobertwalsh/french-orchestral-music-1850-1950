@@ -771,14 +771,11 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root:has([aria-label="Music collection"] .archive-audio-work-first) #site-hero { display:none!important; height:0!important; min-height:0!important; margin:0!important; padding:0!important; }
 [aria-label="Music collection"]:has(.archive-audio-work-first) > .country-collection-bar { display:none!important; }
 
-/* Aged parchment supplied for Ropartz. */
+/* Match the Ropartz recording panel to the menu button. */
 #ropartz-post { background:transparent; padding-bottom:0; }
 #ropartz-post > .max-w-4xl {
   width:100%;
   max-width:28rem;
-  background-color:#ecdaaa;
-  background-image:url('/french-orchestral-music-1850-1950/assets/ropartz-parchment.png');
-  background-size:100% 100%;
-  background-repeat:no-repeat;
+  background:#f0e2bd;
   padding-bottom:3rem;
 }
