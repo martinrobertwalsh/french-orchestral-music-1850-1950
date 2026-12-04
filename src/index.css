@@ -686,3 +686,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   white-space: nowrap;
   font-size: clamp(14px, 3.9vw, 26px);
 }
+
+/* Lighter, slightly smaller recording reading controls. */
+[aria-label="Music collection"] article .recording-score-snippets :is(.recording-reading-button, .recording-snippet-control > button) {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+}
