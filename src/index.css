@@ -612,3 +612,9 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     transform: translateX(-50%);
   }
 }
+
+#ropartz-carnaval-audio-player + .recording-score-snippets .recording-reading-button {
+  min-height: 36px;
+  padding: 7px 15px;
+  font-size: 14px;
+}
