@@ -805,3 +805,5 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 /* Plain, closely fitted reading links for Ropartz. */
 #root #ropartz-post .recording-score-snippets{align-items:flex-start!important}
 #root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button){width:auto!important;max-width:100%;border:0!important;box-shadow:none!important;background:transparent!important;justify-content:flex-start!important;text-align:left!important;padding:4px 2px 4px 0!important;min-height:28px!important}
+
+#root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button){background:#fff!important}
