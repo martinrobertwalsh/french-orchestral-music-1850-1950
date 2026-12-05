@@ -789,3 +789,24 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root [aria-label="Music collection"] article .player-details.player-details-work-first .player-work-title {
   font-size:clamp(22px,4.4vw,30px)!important;
 }
+
+/* Ropartz trial: warm, compact controls connected to the existing audio. */
+.archival-custom-surface{background:#f1e9d8;border:1px solid rgba(166,124,55,.35);border-radius:4px;padding:.85rem 1rem;color:#24201b}
+.archival-custom-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}
+.archival-custom-top>span:first-child{font:600 10.5px/1.4 Arial,sans-serif;letter-spacing:.1em;color:#a67c37}
+.archival-mode-badge{font:500 11px/1.4 Arial,sans-serif;letter-spacing:.05em;white-space:nowrap;padding:.28rem .6rem;background:#a67c37;color:#fffdf9;border-radius:3px}
+.archival-custom-share{display:flex;justify-content:flex-end;margin:0 0 .4rem}
+.archival-custom-controls{display:flex;align-items:center;gap:.75rem}
+.archival-play-toggle{width:34px;height:34px;border-radius:50%;border:1px solid #a67c37;background:#faf6ee;color:#a67c37;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:background .18s,color .18s}
+.archival-play-toggle:hover{background:#a67c37;color:#fffdf9}
+.archival-play-toggle svg{width:14px;height:14px;fill:currentColor;stroke-width:0}
+.archival-progress{flex:1;min-width:24px;width:100%;height:24px;appearance:none;background:transparent;cursor:pointer;accent-color:#a67c37}
+.archival-progress::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#a67c37 var(--audio-progress),rgba(166,124,55,.22) var(--audio-progress))}
+.archival-progress::-moz-range-track{height:4px;border-radius:2px;background:rgba(166,124,55,.22)}
+.archival-progress::-moz-range-progress{height:4px;background:#a67c37}
+.archival-progress::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:#a67c37;margin-top:-3px;box-shadow:0 0 0 2px #faf6ee}
+.archival-progress::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#a67c37}
+.archival-progress:disabled{opacity:.5;cursor:default}
+.archival-time{font:400 11.5px/1.4 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#6b6154;white-space:nowrap}
+.archival-custom-surface :is(button,input):focus-visible{outline:2px solid #a67c37;outline-offset:3px}
+@media(max-width:359px){.archival-custom-surface{padding:.75rem}.archival-custom-controls{gap:.5rem}.archival-custom-top>span:first-child{letter-spacing:.04em;font-size:9px}.archival-mode-badge{padding:.25rem .4rem;font-size:10px}.archival-time{font-size:10px}}

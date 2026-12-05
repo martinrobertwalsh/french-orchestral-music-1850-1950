@@ -8,7 +8,7 @@ export function RopartzPost({onBack}:{onBack:()=>void}) {
   const player = useArchiveWorkPlayer();
   return <article id="ropartz-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8">
     <div className="max-w-4xl mx-auto">
-      <ArchiveAudioPlayer title="Carnaval (1889)" src="https://archive.org/download/ropartz-carnaval/Ropartz%20Carnaval.mp3" audioRef={player.audioRef} id="ropartz-carnaval-audio-player" showBack/>
+      <ArchiveAudioPlayer title="Carnaval (1889)" src="https://archive.org/download/ropartz-carnaval/Ropartz%20Carnaval.mp3" audioRef={player.audioRef} id="ropartz-carnaval-audio-player" showBack customControls/>
       <ReadOnPopup id="ropartz">
         <h1 className="font-serif text-3xl mb-4">Guy Ropartz (1864–1955)</h1>
         <div className="font-serif text-lg sm:text-xl leading-relaxed">
