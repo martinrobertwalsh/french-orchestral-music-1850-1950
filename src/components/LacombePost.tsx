@@ -2,6 +2,7 @@ import React from 'react';
 import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import {ReadOnPopup} from './ReadOnPopup';
 import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
+import {CarcassonnePhotoLink} from './CarcassonnePhotoLink';
 import {useArchiveWorkPlayer} from '../utils/useArchiveWorkPlayer';
 
 const movements=[{"label":"1st mov","time":0},{"label":"2nd mov","time":543.6342916666666},{"label":"3rd mov","time":892.2122708333334},{"label":"4th mov","time":1140.5845208333335}];
@@ -16,7 +17,7 @@ export function LacombePost({onBack}:{onBack:()=>void}) {
    <ReadOnPopup id="lacombe-symphony-2">
     <h1>Paul Lacombe (1837–1927)</h1>
     <div className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
-     <p>Paul Lacombe was born in Carcassonne in 1837 into a prosperous family connected with the cloth trade. His first piano lessons came from his mother, and he continued his musical education with the local teacher François Teysseyre. In 1866 he began sending compositions to Georges Bizet, who offered corrections and advice by correspondence.</p>
+     <p>Paul Lacombe was born in <CarcassonnePhotoLink/> in 1837 into a prosperous family connected with the cloth trade. His first piano lessons came from his mother, and he continued his musical education with the local teacher François Teysseyre. In 1866 he began sending compositions to Georges Bizet, who offered corrections and advice by correspondence.</p>
      <p>Lacombe helped found the Société nationale de musique in 1871, joining the movement to bring new French instrumental music before the public. He remained based in Carcassonne rather than settling in Paris, balancing family business interests with composition. His music nevertheless reached the Paris concert societies, and his circle included Saint-Saëns, Massenet and Chabrier. His output encompassed symphonies, other orchestral works, chamber music and many piano pieces.</p>
      <p>He died in Carcassonne in 1927. His career connects a strong attachment to the Languedoc with the wider revival of French concert music in the later nineteenth century.</p>
     </div>
