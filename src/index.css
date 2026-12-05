@@ -809,3 +809,5 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button){background:#fff!important}
 
 #root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button){padding:6px 10px!important}
+
+#root .archive-audio-work-first [data-composer-share]>button{font-size:16px!important;line-height:1.2}
