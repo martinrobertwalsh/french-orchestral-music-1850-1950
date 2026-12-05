@@ -1,42 +1,21 @@
-import React,{useEffect,useRef} from 'react';
+import React,{useEffect,useState} from 'react';
 
-/** Analyse the same media element used by the native playback controls. */
-export function AudioVisualizer({audioRef}:{audioRef:React.RefObject<HTMLAudioElement|null>}){
- const canvasRef=useRef<HTMLCanvasElement>(null);
+/** Fixed peaks from the recording, with a seekable played/unplayed colour split. */
+export function AudioVisualizer({audioRef,peaks}:{audioRef:React.RefObject<HTMLAudioElement|null>;peaks:readonly number[]}){
+ const [position,setPosition]=useState({current:0,duration:0});
  useEffect(()=>{
-  const audio=audioRef.current,canvas=canvasRef.current;if(!audio||!canvas)return;
-  const paint=canvas.getContext('2d');if(!paint)return;
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let context:AudioContext|undefined,analyser:AnalyserNode|undefined,source:MediaElementAudioSourceNode|undefined;
-  let values:Uint8Array<ArrayBuffer>|undefined,frame=0,disposed=false;
-  const draw=(active=false)=>{
-   const width=canvas.clientWidth,height=canvas.clientHeight,ratio=Math.min(devicePixelRatio||1,2);
-   if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);}
-   paint.setTransform(ratio,0,0,ratio,0,0);paint.clearRect(0,0,width,height);
-   if(active&&analyser&&values)analyser.getByteFrequencyData(values);
-   const count=48,spacing=width/count,barWidth=Math.max(1,Math.min(3,spacing*.4));
-   for(let i=0;i<count;i++){
-    const begin=Math.floor(Math.pow(512,i/count)),end=Math.max(begin+1,Math.floor(Math.pow(512,(i+1)/count)));
-    let level=0;if(active&&values){for(let bin=begin;bin<end;bin++)level+=values[bin]??0;level/=end-begin;}
-    const barHeight=active?Math.max(1,level/255*(height-4)):1;
-    paint.fillStyle=active?'#a67c37':'#c4ae81';paint.fillRect(i*spacing+(spacing-barWidth)/2,(height-barHeight)/2,barWidth,barHeight);
-   }
-  };
-  const stop=()=>{cancelAnimationFrame(frame);frame=0;draw();};
-  const tick=()=>{if(disposed||audio.paused||audio.ended||reduced.matches){stop();return;}draw(true);frame=requestAnimationFrame(tick);};
-  const start=()=>{
-   if(reduced.matches||!window.AudioContext)return;
-   try{
-    if(!context){context=new AudioContext();analyser=context.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.82;values=new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));source=context.createMediaElementSource(audio);source.connect(analyser);analyser.connect(context.destination);}
-    void context.resume().then(()=>{if(!disposed&&!frame&&!audio.paused)tick();}).catch(()=>{stop();});
-   }catch{stop();}
-  };
-  const resize=new ResizeObserver(()=>draw(!audio.paused&&!!analyser&&!reduced.matches));resize.observe(canvas);
-  audio.addEventListener('play',start);audio.addEventListener('playing',start);
-  audio.addEventListener('pause',stop);audio.addEventListener('ended',stop);audio.addEventListener('emptied',stop);
-  const motion=()=>{if(reduced.matches)stop();else if(!audio.paused)start();};reduced.addEventListener('change',motion);
-  draw();if(!audio.paused)start();
-  return()=>{disposed=true;cancelAnimationFrame(frame);resize.disconnect();audio.removeEventListener('play',start);audio.removeEventListener('playing',start);audio.removeEventListener('pause',stop);audio.removeEventListener('ended',stop);audio.removeEventListener('emptied',stop);reduced.removeEventListener('change',motion);source?.disconnect();analyser?.disconnect();void context?.close().catch(()=>{});};
+  const audio=audioRef.current;if(!audio)return;
+  const update=()=>setPosition({current:Number.isFinite(audio.currentTime)?audio.currentTime:0,duration:Number.isFinite(audio.duration)?audio.duration:0});
+  const events=['loadedmetadata','durationchange','timeupdate','seeked','ended','emptied'];
+  events.forEach(event=>audio.addEventListener(event,update));update();
+  return()=>events.forEach(event=>audio.removeEventListener(event,update));
  },[audioRef]);
- return <div className="audio-visualizer" role="img" aria-label="Audio frequency visualiser — animates during playback"><canvas ref={canvasRef} aria-hidden="true"/></div>;
+ const progress=position.duration?position.current/position.duration:0;
+ const seconds=(value:number)=>`${Math.floor(value/60)}:${Math.floor(value%60).toString().padStart(2,'0')}`;
+ return <div className="audio-visualizer audio-static-waveform">
+  <svg viewBox="0 0 1000 52" preserveAspectRatio="none" aria-hidden="true">
+   {peaks.map((peak,index)=>{const height=Math.max(2,peak*38),played=progress>index/peaks.length;return <g key={index} fill={played?'#a67c37':'#c8bda7'}><rect x={index*1000/peaks.length+2} y={40-height} width={Math.max(2,1000/peaks.length-4)} height={height} rx="1"/><rect x={index*1000/peaks.length+2} y="43" width={Math.max(2,1000/peaks.length-4)} height={Math.max(1,height*.2)} rx="1" opacity=".35"/></g>;})}
+  </svg>
+  <input type="range" aria-label="Seek using audio waveform" aria-valuetext={`${seconds(position.current)} of ${seconds(position.duration)}`} min={0} max={position.duration||1} step={.1} value={Math.min(position.current,position.duration||0)} disabled={!position.duration} onChange={event=>{if(audioRef.current&&position.duration)audioRef.current.currentTime=Number(event.target.value);}}/>
+ </div>;
 }

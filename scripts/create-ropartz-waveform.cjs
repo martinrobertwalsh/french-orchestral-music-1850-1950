@@ -1,0 +1,11 @@
+const {spawnSync}=require('node:child_process');
+const fs=require('node:fs');
+const source='https://archive.org/download/ropartz-carnaval/Ropartz%20Carnaval.mp3';
+const result=spawnSync('C:/Users/marti/Documents/Codex/MP4s/m/work/ffmpeg-runtime/ffmpeg-9.0.2-essentials_build/bin/ffmpeg.exe',['-v','error','-i',source,'-ac','1','-ar','8000','-f','s16le','pipe:1'],{maxBuffer:20*1024*1024});
+if(result.status!==0)throw Error(result.stderr.toString());
+const pcm=result.stdout,count=96,samples=pcm.length/2;
+const levels=Array.from({length:count},(_,i)=>{let peak=0,sum=0;const start=Math.floor(i*samples/count),end=Math.floor((i+1)*samples/count);for(let n=start;n<end;n++){const value=Math.abs(pcm.readInt16LE(n*2))/32768;peak=Math.max(peak,value);sum+=value*value;}return .6*peak+.4*Math.sqrt(sum/(end-start));});
+const max=Math.max(...levels);
+const data={duration:samples/8000,peaks:levels.map(value=>Math.round(Math.max(.04,Math.pow(value/max,.7))*1000)/1000)};
+fs.writeFileSync('src/data/ropartzWaveform.json',JSON.stringify(data)+'\n');
+console.log(`Created ${count} waveform bars from ${data.duration.toFixed(2)} seconds of audio.`);
