@@ -798,5 +798,6 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
 #root #ropartz-post .recording-score-snippets{display:flex;flex-direction:column;align-items:stretch!important;gap:8px}
 #root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button){width:100%;justify-content:center;white-space:normal;text-align:center}
 
-#root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button){min-height:28px!important;padding:3px 8px!important}
-#root #ropartz-post .recording-score-snippets{gap:6px}
+/* Fit the stacked buttons to their longest label. */
+#root #ropartz-post .recording-score-snippets{width:max-content!important;max-width:100%;margin-right:auto!important}
+#root #ropartz-post .recording-score-snippets :is(.recording-reading-button,.recording-snippet-control>button){padding-inline:8px!important}
