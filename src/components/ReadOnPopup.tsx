@@ -104,7 +104,7 @@ function contextNotes(children:React.ReactNode,title:string):React.ReactNode {
  return visit(withoutLinks(children,true));
 }
 
-export function ReadingButton({label,children,movements,showWorkTitle=false}:{showWorkTitle?:boolean;label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
+export function ReadingButton({label,children,movements,showWorkTitle=false,buttonLabel}:{buttonLabel?:string;showWorkTitle?:boolean;label:'CONTEXT'|'Biography';children:React.ReactNode;movements?:WorkReading['movements']}){
  const showOverview=label==='CONTEXT'&&React.Children.toArray(children).length>0
   && textOf(children).trim()!==noWorkNotesMessage;
  const [open,setOpen]=useState(false);
@@ -140,7 +140,7 @@ export function ReadingButton({label,children,movements,showWorkTitle=false}:{sh
      setContextWork(heading?.dataset.contextWork??heading?.textContent?.trim()??'');
     }
     setOpen(true);
-   }} className="recording-reading-button">{label.toUpperCase()}</button>
+   }} className="recording-reading-button">{buttonLabel??label.toUpperCase()}</button>
   {open&&createPortal(
    <div className="fixed inset-0 z-40 bg-stone-950/75 flex items-center justify-center p-4" onClick={close}>
     <div ref={panel} role="dialog" aria-modal="true" aria-labelledby={title} className="w-full max-w-4xl max-h-[85dvh] overflow-y-auto overscroll-contain bg-[#FAF8F5] rounded-lg border border-[#bda77e] shadow-2xl" onClick={event=>event.stopPropagation()}>
@@ -166,7 +166,7 @@ export function ReadingButton({label,children,movements,showWorkTitle=false}:{sh
  </>;
 }
 
-export function RecordingLinks({work,biography,sample=false}:{work?:WorkReading;biography?:React.ReactNode;sample?:boolean}){
+export function RecordingLinks({work,biography,sample=false,contextLabel,biographyLabel}:{contextLabel?:string;biographyLabel?:string;work?:WorkReading;biography?:React.ReactNode;sample?:boolean}){
  const linksRef=useRecordingControlsAlignment();
  useEffect(()=>{
   const links=linksRef.current;if(!links)return;
@@ -200,16 +200,16 @@ export function RecordingLinks({work,biography,sample=false}:{work?:WorkReading;
  const movements=sample&&!hasNotes?undefined:work?.movements;
  return <div ref={linksRef} className="recording-score-snippets mt-4 mb-2">
   {work?.snippets}
-  <ReadingButton label="CONTEXT" movements={movements} showWorkTitle={sample&&hasNotes}>{hasNotes?work?.notes:!movements?.length&&<p className="font-serif text-lg">{noWorkNotesMessage}</p>}</ReadingButton>
-  {biography!==undefined&&<ReadingButton label="Biography">{biography}</ReadingButton>}
+  <ReadingButton buttonLabel={contextLabel} label="CONTEXT" movements={movements} showWorkTitle={sample&&hasNotes}>{hasNotes?work?.notes:!movements?.length&&<p className="font-serif text-lg">{noWorkNotesMessage}</p>}</ReadingButton>
+  {biography!==undefined&&<ReadingButton buttonLabel={biographyLabel} label="Biography">{biography}</ReadingButton>}
  </div>;
 }
 
-export function ReadOnPopup({children,recordings}:{id:string;children:React.ReactNode;recordings?:React.ReactNode[]}){
+export function ReadOnPopup({children,recordings,contextLabel,biographyLabel}:{contextLabel?:string;biographyLabel?:string;id:string;children:React.ReactNode;recordings?:React.ReactNode[]}){
  const {biography,works,overlays}=splitRecordingReading(children);
  return <>
-  {recordings?recordings.map((player,index)=><ShowComposerHeading.Provider key={index} value={index===0}>{player}<RecordingLinks work={works.get(index)} biography={index===0?biography:undefined}/></ShowComposerHeading.Provider>):<RecordingLinks work={works.get(0)} biography={biography}/>}
-  {recordings?.length===0&&<ReadingButton label="Biography">{biography}</ReadingButton>}
+  {recordings?recordings.map((player,index)=><ShowComposerHeading.Provider key={index} value={index===0}>{player}<RecordingLinks contextLabel={contextLabel} biographyLabel={biographyLabel} work={works.get(index)} biography={index===0?biography:undefined}/></ShowComposerHeading.Provider>):<RecordingLinks contextLabel={contextLabel} biographyLabel={biographyLabel} work={works.get(0)} biography={biography}/>}
+  {recordings?.length===0&&<ReadingButton buttonLabel={biographyLabel} label="Biography">{biography}</ReadingButton>}
   {overlays}
  </>;
 }
