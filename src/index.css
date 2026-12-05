@@ -790,4 +790,4 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
   font-size:clamp(22px,4.4vw,30px)!important;
 }
 
-.audio-visualizer{height:28px;margin-bottom:6px;border:1px solid #d6c6a7;border-radius:3px;background:#faf8f5;padding:1px 6px}.audio-visualizer canvas{display:block;width:100%;height:24px}
+.audio-visualizer{height:56px;margin-bottom:6px;border:1px solid #d6c6a7;border-radius:3px;background:#faf8f5;padding:1px 6px}.audio-visualizer canvas{display:block;width:100%;height:52px}
