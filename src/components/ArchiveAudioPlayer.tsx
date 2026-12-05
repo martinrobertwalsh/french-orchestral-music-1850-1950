@@ -1,4 +1,3 @@
-import {ArchivalAudioControls} from './ArchivalAudioControls';
 import {CornerDownLeft} from 'lucide-react';
 import {withoutSymphonyKey} from '../utils/symphonyTitle.mjs';
 import {PlayerHeading} from './PlayerHeading';
@@ -8,7 +7,7 @@ import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,customControls=false,audioLabel,audioRef,id}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;customControls?:boolean;audioLabel?:string;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string}){
+export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,audioLabel,audioRef,id}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;audioLabel?:string;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
@@ -31,17 +30,14 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
  return <div ref={root} id={id} className={`archive-audio-player archive-audio-work-first w-full max-w-md text-left ${className}`}>
   {showBack&&<button type="button" aria-label="Composer index" className="player-composer-return inline-flex items-center text-black cursor-pointer" onClick={()=>window.dispatchEvent(new CustomEvent('fc-composer-index'))}><CornerDownLeft aria-hidden="true" className="archive-audio-back-arrow"/></button>}
   <PlayerHeading title={title} source={src} workFirst/>
-  {customControls&&showBack&&<div className="archival-custom-share"><ComposerShareLink/></div>}
-  <div className={customControls?"archival-custom-surface":"rounded-lg border border-[#b08a36] bg-white p-3"}>
-   {customControls&&showBack&&<div className="archival-custom-share"><ComposerShareLink/></div>}
-  <div className={customControls?"archival-custom-top":"mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base"}>
+  <div className="rounded-lg border border-[#b08a36] bg-white p-3">
+   <div className="mb-1 flex items-start justify-between gap-2 [&>[data-composer-share]]:mt-0 [&>[data-composer-share]]:text-base">
     <span className="font-serif text-base leading-5 tracking-wider text-amber-900">AUDIO REALISATION <span aria-hidden="true">♫</span></span>
 
-    {customControls?<span className="archival-mode-badge">{sample?'SAMPLE':'FULL WORK'}</span>:showBack&&<ComposerShareLink/>}
+    {showBack&&<ComposerShareLink/>}
    </div>
-   {!customControls&&<div data-recording-kind={sample?'sample':'full'} className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{sample?'SAMPLE':'FULL WORK'}</div>}
-   <audio ref={audio} src={src} preload="metadata" controls={!customControls} hidden={customControls} aria-label={label} className={customControls?"hidden":"block w-full h-[42px]"} onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
-   {customControls&&<ArchivalAudioControls audioRef={audio} onPlay={start}/>}
+   <div data-recording-kind={sample?'sample':'full'} className="mb-1.5 rounded border border-stone-300 bg-[#faf8f5] px-2 py-0.5 font-serif text-lg leading-7">{sample?'SAMPLE':'FULL WORK'}</div>
+   <audio ref={audio} src={src} preload="metadata" controls aria-label={label} className="block w-full h-[42px]" onPlay={()=>pauseOtherAudios(audio.current)} onPlaying={()=>setLoading(false)} onWaiting={()=>setLoading(true)} onPause={()=>setLoading(false)} onEnded={()=>setLoading(false)} onError={()=>{setLoading(false);setError('Recording unavailable. Please try again shortly.');}}/>
    {loading&& <p role="status" className="mt-2 text-xs text-amber-900">Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
