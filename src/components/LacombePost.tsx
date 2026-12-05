@@ -27,7 +27,7 @@ export function LacombePost({onBack}:{onBack:()=>void}) {
      <p>The four movements place a slow Adagio between the opening Allegro and the livelier later movements. The opening Allegro asks for the tempo to be held back slightly during the horn solo. A softly repeated cello figure supports that exposed horn entry, so the symphony begins with a small, clearly defined instrumental group. The Adagio is followed by an Allegro vivo and a finale marked Allegro con moto.</p>
      <p>The score uses paired woodwind, four horns, two trumpets, three trombones, timpani and strings. This substantial orchestral palette places the work within Lacombe’s sustained commitment to instrumental music, alongside his piano and chamber compositions.</p>
     </section>
-    <ScoreSnippetTrigger src={import.meta.env.BASE_URL+'assets/lacombe-symphony-2-score.png'} alt="Opening of Paul Lacombe’s Second Symphony: Allegro with solo horn above a repeated cello figure" modalTitle="Symphony No. 2 (1878–1881)" modalSubtitle="Opening of the orchestral score"/>
+    <ScoreSnippetTrigger src={import.meta.env.BASE_URL+'assets/lacombe-symphony-2-score.png'} alt="Paul Lacombe’s Second Symphony, fourth movement: Allegro con moto, score pages 126–127" modalTitle="Symphony No. 2 (1878–1881)" modalSubtitle="Fourth movement — Allegro con moto"/>
    </ReadOnPopup>
   </div>
  </article>;
