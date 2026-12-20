@@ -16,7 +16,7 @@ export function RopartzPost({onBack}:{onBack:()=>void}) {
 <ArchiveAudioPlayer title="Guy Ropartz - Carnaval (1889)" src="https://archive.org/download/ropartz-carnaval/Ropartz%20Carnaval.mp3" showBack/>
         <section data-work-about={0} className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl"><h3 className="text-3xl font-semibold">Carnaval (1889)</h3><p className="text-[#89651f]">Single movement · Assez vite</p><h4 className="font-semibold">Work notes</h4><p>The 1889 score calls this short orchestral piece an <em>impromptu symphonique</em> and dedicates it to the Breton writer Louis Tiercelin. Ropartz also worked with Tiercelin on <em>Pêcheur d’Islande</em>.</p><p>The opening score excerpt shows the bassoons and horns entering together in quick notes under a sustained flute trill. The large orchestra includes tuba and percussion, but the opening builds from small groups of instruments.</p>
         <ScoreSnippetTrigger
-          src={import.meta.env.BASE_URL+'assets/ropartz-carnaval-score.png'}
+          src={import.meta.env.BASE_URL+'assets/ropartz-carnaval-score.webp'}
           alt="Opening of Guy Ropartz’s Carnaval orchestral score, marked Assez vite"
           modalTitle="Carnaval (1889)"
           modalSubtitle="Opening of the orchestral score"
